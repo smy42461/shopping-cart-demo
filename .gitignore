@@ -1,43 +1,24 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
-# dependencies
+# 依赖
 node_modules/
 
-# Expo
+# Expo 生成的临时文件
 .expo/
 dist/
 web-build/
-expo-env.d.ts
 
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
+# 本地环境变量
+.env
+.env.local
 
-# Metro
-.metro-health-check*
-
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
-
-# macOS
+# 系统文件
 .DS_Store
-*.pem
+Thumbs.db
 
-# local env files
-.env*.local
+# 打包目录
+*.apk
+*.ipa
 
-# typescript
-*.tsbuildinfo
-
-example
-
-# generated native folders
-/ios
-/android
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

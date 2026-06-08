@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "无线蓝牙耳机",
+    "price": 199.99,
+    "image": "https://picsum.photos/id/1/200/200"
+  },
+  {
+    "id": 2,
+    "title": "智能手表",
+    "price": 599.99,
+    "image": "https://picsum.photos/id/2/200/200"
+  },
+  {
+    "id": 3,
+    "title": "便携充电宝",
+    "price": 89.99,
+    "image": "https://picsum.photos/id/3/200/200"
+  },
+  {
+    "id": 4,
+    "title": "机械键盘",
+    "price": 299.99,
+    "image": "https://picsum.photos/id/4/200/200"
+  },
+  {
+    "id": 5,
+    "title": "USB-C 集线器",
+    "price": 149.99,
+    "image": "https://picsum.photos/id/5/200/200"
+  },
+  {
+    "id": 6,
+    "title": "手机支架",
+    "price": 39.99,
+    "image": "https://picsum.photos/id/6/200/200"
+  }
+]
