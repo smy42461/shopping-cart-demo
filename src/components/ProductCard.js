@@ -8,11 +8,10 @@ import {
   View,
 } from "react-native";
 
-export default function ProductCard({ product, onAddToCart, numColumns }) {
+export default function ProductCard({ product, onAddToCart }) {
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
   const handlePress = () => {
-    // 缩放动画
     Animated.sequence([
       Animated.timing(scaleAnim, {
         toValue: 0.85,
@@ -30,18 +29,13 @@ export default function ProductCard({ product, onAddToCart, numColumns }) {
   };
 
   return (
-    <View
-      style={[
-        styles.card,
-        numColumns === 2 ? styles.cardGrid : styles.cardList,
-      ]}
-    >
+    <View style={styles.card}>
       <Image source={{ uri: product.image }} style={styles.image} />
       <Text style={styles.title} numberOfLines={2}>
         {product.title}
       </Text>
       <Text style={styles.price}>¥{product.price.toFixed(2)}</Text>
-      <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+      <Animated.View style={styles.buttonWrapper}>
         <TouchableOpacity style={styles.addButton} onPress={handlePress}>
           <Text style={styles.addButtonText}>加入购物车</Text>
         </TouchableOpacity>
@@ -62,34 +56,25 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 2,
     alignItems: "center",
-    // 关键：不设固定宽度，让 flex 自动分配
-    flex: 1, // 让卡片在父容器中弹性伸缩
-    minWidth: 0, // 防止 flex 子元素超出
-  },
-  cardGrid: {
-    // 双列模式下不要额外设置宽度，用 flex 控制
-  },
-  cardList: {
-    // 单列模式下也要弹性占满
+    // 核心：不设固定宽度，让 FlatList 自动分配
     flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    minWidth: 0,
+    overflow: "hidden", // 防止任何子元素溢出
   },
   image: {
     width: 120,
     height: 120,
-    // 增加最大宽度，避免在小屏幕上超出
-    maxWidth: "100%",
     resizeMode: "contain",
     marginBottom: 8,
+    // 限制图片不超过卡片宽度
+    maxWidth: "100%",
   },
   title: {
     fontSize: 14,
     fontWeight: "600",
     textAlign: "center",
     marginBottom: 4,
-    // 限制标题宽度，防止长文本撑开卡片
+    // 限制标题宽度
     maxWidth: "100%",
   },
   price: {
@@ -97,13 +82,19 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#e53935",
     marginBottom: 8,
+    maxWidth: "100%",
+  },
+  buttonWrapper: {
+    width: "100%",
+    alignItems: "center",
   },
   addButton: {
     backgroundColor: "#ff9800",
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 20,
-    // 可选：限制按钮最大宽度
+    // 按钮宽度自适应，不超出卡片
+    maxWidth: "100%",
   },
   addButtonText: {
     color: "#fff",

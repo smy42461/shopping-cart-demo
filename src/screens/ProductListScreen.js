@@ -65,7 +65,6 @@ export default function ProductListScreen({ navigation }) {
           <ProductCard
             product={item}
             onAddToCart={() => dispatch(addToCart(item))}
-            numColumns={numColumns}
           />
         )}
         keyExtractor={(item) => item.id.toString()}
